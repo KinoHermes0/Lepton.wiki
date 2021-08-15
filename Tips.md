@@ -1,0 +1,462 @@
+## System Accent Color
+- `-moz-accent-color`: Accent Color
+- `-moz-accent-color-foreground`: Accent Color with text color
+
+more info: https://github.com/Guerra24/Firefox-UWP-Style
+
+## Photon Icons
+
+Search & replace from
+- https://github.com/FirefoxUX/photon-icons
+
+## Firefox in KDE
+
+**Before - After**
+
+![Title Bar](https://user-images.githubusercontent.com/25581533/120124803-8cbea100-c1a5-11eb-8934-99d4355c1a85.png)
+![Tabs drawin Title Bar](https://user-images.githubusercontent.com/25581533/120124809-947e4580-c1a5-11eb-8326-7124069cac94.png)
+
+
+**Apply**
+
+`about:config` => `browser.tabs.drawInTitlebar` to `true`
+
+## Audio Label Show
+**Before - After**
+
+![No Audio Label](https://user-images.githubusercontent.com/25581533/120107145-5eae7200-c14f-11eb-919b-dae24922e084.png)
+![Show Audio Label](https://user-images.githubusercontent.com/25581533/120107276-f8761f00-c14f-11eb-9655-2f7cef887b95.png)
+
+**Apply**
+
+Replace https://github.com/black7375/Firefox-UI-Fix/blob/0cb6302488ff311cc01dcce2df397439e02b4387/userChrome.css#L281-L283
+
+```css
+.tab-secondary-label:is([soundplaying], [muted], [activemedia-blocked], [pictureinpicture]){
+  display: -moz-box !important;
+}
+```
+
+## Always Show Tab Icon
+
+- Sample site: https://www.phoronix.com/forums/
+
+**Before - After**
+
+![No Tab Icon](https://user-images.githubusercontent.com/25581533/120106503-aa135100-c14c-11eb-89b1-521ec1f44917.png)
+![Always Tab Icon](https://user-images.githubusercontent.com/25581533/120107026-d3cd7780-c14e-11eb-97f7-e05cb5ee8716.png)
+
+**Apply**
+
+
+```css
+.tab-icon-image:not([src], [pinned], [crashed], [busy]) {
+  display: -moz-inline-box !important;
+}
+```
+
+And Remove These Codes:
+- https://github.com/black7375/Firefox-UI-Fix/blob/0d66cad49bbb28226daf82e7d608a52749284b60/userChrome.css#L549-L556
+- https://github.com/black7375/Firefox-UI-Fix/blob/0d66cad49bbb28226daf82e7d608a52749284b60/userChrome.css#L634-L648
+
+or Using this addon
+
+![favioli](https://user-images.githubusercontent.com/25581533/121150744-4fa47f80-c833-11eb-875a-8addbab9d313.png)
+- https://addons.mozilla.org/en-US/firefox/addon/favioli/
+
+## Restore Megabar
+**Before - After**
+
+![Current Megabar](https://user-images.githubusercontent.com/25581533/121616225-03835600-ca52-11eb-854c-f238f81c1db3.png)
+![Restore Megabar](https://user-images.githubusercontent.com/25581533/121616280-21e95180-ca52-11eb-9a85-4386acf1bfd7.png)
+
+**Apply**
+
+Use this code:
+- https://github.com/WesleyBranton/Remove-Firefox-Megabar/blob/master/remove_megabar.css
+
+## Center Tab Label
+
+**Before - After**
+
+![original label](https://user-images.githubusercontent.com/25581533/124237128-b94c3c80-db06-11eb-8dee-3f15210c4d2e.png)
+![centered label](https://user-images.githubusercontent.com/25581533/124236130-a127ed80-db05-11eb-9f8a-9233c34a0d21.png)
+
+**Apply**
+
+Use this code: https://github.com/MrOtherGuy/firefox-csshacks/blob/master/chrome/centered_tab_label.css
+
+Refer: [issue #71](https://github.com/black7375/Firefox-UI-Fix/issues/71)
+
+## Tabs on bottom
+
+**Apply**
+
+First use this code: https://github.com/MrOtherGuy/firefox-csshacks/blob/master/chrome/tabs_on_bottom.css
+
+And also use this code:
+```css
+/* Navigator toolbox bottom border */
+#navigator-toolbox {
+  border-bottom: 1px solid var(--toolbar-bgcolor) !important; /* Original: 1px solid var(--chrome-content-separator-color); */
+}
+
+/* Customized https://github.com/MrOtherGuy/firefox-csshacks/blob/master/chrome/window_control_placeholder_support.css */
+
+:root[tabsintitlebar] {
+  --uc-window-control-width:    84px; /* Same as  .titlebar-buttonbox-container      -  Space reserved for window controls */
+  --uc-window-drag-space-width: 30px; /* Same as .titlebar-spacer[type="pre-tabs"]  - Extra space reserved on both sides of the nav-bar to be able to drag the window */
+}
+:root[tabsintitlebar][sizemode="maximized"] {
+  --uc-window-control-width:  109px; /* Same as .titlebar-buttonbox-container + .titlebar-spacer[type="post-tabs"] */
+  --uc-window-drag-space-width: 0px; /* Same as .titlebar-spacer[type="pre-tabs"] +  .titlebar-spacer[type="post-tabs"]'s border */
+}
+
+:root[sizemode="fullscreen"] .titlebar-buttonbox-container{ display: none !important }
+:root[sizemode="fullscreen"] #window-controls{
+  position: fixed;
+  display: flex;
+  top: 0;
+  right:0;
+  height: 40px;
+}
+:root[uidensity="compact"][sizemode="fullscreen"] #window-controls{ height: 32px }
+#nav-bar{
+  border-inline: var(--uc-window-drag-space-width,0px) solid var(--toolbar-bgcolor);
+  border-inline-style: solid !important;
+  border-right-width: calc(var(--uc-window-control-width,0px) + var(--uc-window-drag-space-width,0px));
+}
+
+/* Use this pref to check Mac OS where window controls are on left */
+/* This pref defaults to true on Mac and doesn't actually do anything on other platforms. So if your system has window controls on LEFT side you can set the pref to true */
+@supports -moz-bool-pref("layout.css.osx-font-smoothing.enabled"){
+  :root{ --uc-window-control-width: 72px; }
+  :root[tabsintitlebar="true"]:not([inFullscreen]) #nav-bar{
+    border-inline-width: calc(var(--uc-window-control-width,0px) + var(--uc-window-drag-space-width,0px)) var(--uc-window-drag-space-width,0px)
+  }
+}
+```
+
+## Account Panel Layout
+**Original**
+
+![Account Panel Original](https://user-images.githubusercontent.com/25581533/120108306-265d6280-c154-11eb-8a20-0d8ebe64184a.png)
+
+Replace Target: https://github.com/black7375/Firefox-UI-Fix/blob/5858485e367106cc74bf36662d020038af88867f/userChrome.css#L685-L689
+
+**Image to right**
+
+![Image to right](https://user-images.githubusercontent.com/25581533/120108311-2b221680-c154-11eb-97f2-e4b6a5fd47c3.png)
+```css
+  #fxa-menu-avatar {
+    display: -moz-inline-box !important;
+    margin-inline-end: var(--arrowpanel-menuitem-padding);
+    -moz-box-ordinal-group: 2 !important;
+  }
+```
+
+**Text to right**
+
+![Text to Right](https://user-images.githubusercontent.com/25581533/120108331-39703280-c154-11eb-9a8a-ccf67b3fbbf5.png)
+```css
+  #fxa-menu-avatar {
+    display: -moz-inline-box !important;
+    margin-inline-end: var(--arrowpanel-menuitem-padding);
+  }
+  #fxa-menu-header-title, #fxa-menu-header-description {
+    text-align: right;
+  }
+```
+
+**Both to right**
+
+![Both to Right](https://user-images.githubusercontent.com/25581533/120108325-35441500-c154-11eb-8470-0f9ae6296c1b.png)
+```css
+  #fxa-menu-avatar {
+    display: -moz-inline-box !important;
+    margin-inline-end: var(--arrowpanel-menuitem-padding);
+    -moz-box-ordinal-group: 2 !important;
+  }
+  #fxa-menu-header-title, #fxa-menu-header-description {
+    text-align: right;
+  }
+```
+
+## Remove Closed Button at Pinned Tab
+**Before - After**
+
+![Close Button](https://user-images.githubusercontent.com/25581533/120107795-e4332180-c151-11eb-88df-80bfaba365b6.png)
+![Close Button Removed](https://user-images.githubusercontent.com/77958663/119453060-9d1be980-bd69-11eb-8217-4279b260ad5e.png)
+
+**Apply**
+
+Remove this code
+- https://github.com/black7375/Firefox-UI-Fix/blob/5858485e367106cc74bf36662d020038af88867f/userChrome.css#L390-L434
+- https://github.com/black7375/Firefox-UI-Fix/blob/5858485e367106cc74bf36662d020038af88867f/userChrome.css#L390-L467
+
+or Refer this
+- https://github.com/black7375/Firefox-UI-Fix/compare/hide-closebutton-at-pinned
+
+## Remove Panel Animation
+
+**Before - After**
+
+![Penel Animation](https://user-images.githubusercontent.com/25581533/120108041-ef3a8180-c152-11eb-8bb4-358f3b63f8be.gif)
+![Panel Animation Removed](https://user-images.githubusercontent.com/25581533/120108042-f06bae80-c152-11eb-9b1d-94f1355b5571.gif)
+
+**Apply**
+
+Add Follow code
+```css
+:root {
+  --panelui-subview-transition-duration: 1ms !important; /* Disable top right corner menu sliding animation (0ms will not work!) */
+}
+```
+
+## Photon like Tab
+You can just use https://github.com/black7375/Firefox-UI-Fix/tree/photon-like-tab
+![Photon like Tabbar](https://user-images.githubusercontent.com/25581533/119920351-bb493b80-bf5b-11eb-8d51-1ee2bba27a1e.png)
+
+### Tab Width like Photon
+Replace https://github.com/black7375/Firefox-UI-Fix/blob/0cb6302488ff311cc01dcce2df397439e02b4387/userChrome.css#L81-L83
+
+```css
+.tabbrowser-tab[fadein]:not([pinned]):not([style*="max-width"]) {
+  max-width: 225px !important;
+}
+```
+
+### Tab Height like Photon
+Replace https://github.com/black7375/Firefox-UI-Fix/blob/0cb6302488ff311cc01dcce2df397439e02b4387/userChrome.css#L99-L111
+
+```css
+  #TabsToolbar {
+    --toolbarbutton-inner-padding: 8px; /* Original: calc((var(--tab-min-height) - 16px) / 2) = 10px */
+  }
+
+  /* Toolbar Height */
+  #TabsToolbar
+  .toolbar-items, .tabbrowser-tab,
+  .titlebar-buttonbox-container {
+    max-height: 34px !important;
+  }
+
+  :root[uidensity=compact] #TabsToolbar,
+  :root[uidensity=compact] .toolbar-items, .tabbrowser-tab
+  :root[uidensity=compact] .titlebar-buttonbox-container {
+    max-height: 30px !important;
+  }
+  :root[uidensity=touch] #TabsToolbar,
+  :root[uidensity=touch] .toolbar-items, .tabbrowser-tab
+  :root[uidensity=touch] .titlebar-buttonbox-container {
+    max-height: 42px !important;
+  }
+
+  /* Top Margin */
+  .tab-background, .tab-content {
+    margin-top: 0 !important;
+  }
+
+  /* New Tab Icon - Size Fix */
+  :root:not([uidensity=touch]) #tabs-newtab-button > .toolbarbutton-icon  {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+```
+
+### Context Line like Photon
+
+```css
+.tab-context-line {
+  display: -moz-inline-box !important;
+  height: 2px !important;
+  border-radius: var(--tab-border-radius, 4px) var(--tab-border-radius, 4px) 0 0 !important;
+}
+
+.tabbrowser-tab:is([selected], [multiselected]) .tab-context-line {
+  background-color: rgb(10, 132, 255) !important; /* Photon like color
+                                                     Default: var(--tab-line-color, rgb(10, 132, 255))
+                                                     Automatic: color-mix(in srgb, var(--button-primary-bgcolor) 80%, transparent) */
+}
+
+.tabbrowser-tab:hover:not([selected="true"], [multiselected]) > .tab-stack > .tab-background > .tab-context-line {
+  background-color: rgba(0,0,0,.2) !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+#TabsToolbar[brighttext] .tabbrowser-tab:hover:not([selected="true"], [multiselected]) > .tab-stack > .tab-background > .tab-context-line {
+  background-color: rgba(255,255,255,.2) !important;
+}
+
+.tabbrowser-tab:not([selected="true"], [multiselected]) .tab-context-line {
+  opacity: 0 !important;
+  transform: scaleX(0) !important;
+}
+.tabbrowser-tab:not([selected="true"], [multiselected]) .tab-context-line {
+  transition: transform 250ms var(--animation-easing-function), opacity 250ms var(--animation-easing-function) !important; /* --animation-easing-function: cubic-bezier(.07, .95, 0, 1); */
+}
+```
+
+### Right Angle Tab Shape like Photon
+Replace https://github.com/black7375/Firefox-UI-Fix/blob/0cb6302488ff311cc01dcce2df397439e02b4387/userChrome.css#L10
+
+```
+:root {
+  --proton-tab-block-margin: 0px !important;
+  --tab-border-radius: 0px !important;
+}
+```
+
+and remove Bottom rounded corner
+https://github.com/black7375/Firefox-UI-Fix/blob/00b7d9fc123060a7448ad37f714c5242996de5b5/userChrome.css#L167-L204
+
+### Tab Divide Line(seperator) like Photon
+
+Replace to https://github.com/black7375/Firefox-UI-Fix/blob/0cb6302488ff311cc01dcce2df397439e02b4387/userChrome.css#L222-L259
+
+```css
+.tabbrowser-tab::after, #tabbrowser-tabs[movingtab] > #tabbrowser-arrowscrollbox > .tabbrowser-tab[visuallyselected]::before {
+  content: "";
+  display: block;
+}
+.tabbrowser-tab::after, .tabbrowser-tab::before {
+  border-left: 1px solid var(--lwt-background-tab-separator-color, currentColor) !important;
+  margin-block: 5px 4px !important;
+  opacity: 0.3 !important;
+}
+.tabbrowser-tab::before {
+  margin-inline-start: -1px !important;
+}
+
+:root[tabsintitlebar]:not([extradragspace]) #toolbar-menubar[autohide="true"] + #TabsToolbar .tabbrowser-tab::after, .tabbrowser-tab:hover::after, #tabbrowser-tabs:not([movingtab]) > #tabbrowser-arrowscrollbox > .tabbrowser-tab[beforehovered]::after, .tabbrowser-tab[multiselected]::after, #tabbrowser-tabs:not([movingtab]) > #tabbrowser-arrowscrollbox > .tabbrowser-tab[before-multiselected]::after {
+  margin-top: var(--tabs-top-border-width) !important;
+  margin-bottom: 0 !important;
+}
+
+/* Selected - Hide */
+#tabbrowser-tabs:not([movingtab]) > #tabbrowser-arrowscrollbox > .tabbrowser-tab[beforeselected-visible]::after, #tabbrowser-tabs[movingtab] > #tabbrowser-arrowscrollbox > .tabbrowser-tab[visuallyselected]::before, .tabbrowser-tab[visuallyselected]::after {
+  border-color: var(--tabs-border-color) !important;
+  margin-top: 0 !important;
+  margin-bottom: var(--tabs-navbar-shadow-size) !important;
+  opacity: 1 !important;
+}
+```
+
+## Photon like Panel
+You can just use https://github.com/black7375/Firefox-UI-Fix/tree/photon-like-panel
+
+![photon like panel](https://user-images.githubusercontent.com/25581533/119942659-9ff12700-bf81-11eb-832f-8de2601baf84.png)
+
+Replace https://github.com/black7375/Firefox-UI-Fix/blob/d989be1c59c4f8b862ff40cc6e0d9f7938d2b5ce/userChrome.css#L560-L676
+
+```css
+/* Padding */
+:root {
+  --arrowpanel-menublank-padding: calc(var(--arrowpanel-menuicon-padding) * 2 + 8px) !important;
+  --arrowpanel-menuimageblank-padding: calc(var(--arrowpanel-menuitem-padding) - 2px) !important;
+
+  /* Blank Menu Left Padding */
+  --arrowpanel-menuimageblank-padding-horizontal: calc(var(--arrowpanel-menublank-padding) - 3px) !important;
+  --arrowpanel-menuitemblank-padding: calc(var(--arrowpanel-menuitem-padding) + 1px) !important;
+}
+
+.subviewbutton > .toolbarbutton-text {
+  padding-inline-start: var(--arrowpanel-menuicon-padding) !important;
+}
+#panelMenu_bookmarksMenu .subviewbutton[disabled=true] .toolbarbutton-text,
+#appMenu_historyMenu     .subviewbutton[disabled=true] .toolbarbutton-text {
+  padding-inline-start: var(--arrowpanel-menublank-padding) !important;
+}
+#appMenu-proton-update-banner .toolbarbutton-text {
+  margin-inline-start: 0 !important;
+}
+
+#appMenu-multiView .subviewbutton::before,
+#appMenu-proton-update-banner::before {
+  display: -moz-inline-box;
+  margin-inline-end: var(--arrowpanel-menuicon-padding);
+  width:  16px !important;
+  height: 16px !important;
+}
+#appMenu-proton-update-banner {
+  margin-bottom: 2px !important;
+}
+#appMenu-proton-update-banner::before {
+  margin-inline-start: var(--arrowpanel-menuitem-padding) !important;
+}
+#appMenu-fxa-status2,
+#appMenu-zoom-controls2 {
+  align-items: center;
+  padding-top:    var(--arrowpanel-menuimageblank-padding) !important;
+  padding-bottom: var(--arrowpanel-menuimageblank-padding) !important;
+}
+#appMenu-zoom-controls2::before {
+  margin-inline-end: 0 !important;
+}
+
+/* Icons Color */
+#appMenu-multiView .subviewbutton::before,
+#appMenu-proton-update-banner::before,
+.subviewbutton > image {
+  fill: currentColor !important;
+  fill-opacity: var(--toolbarbutton-icon-fill-opacity) !important;
+  -moz-context-properties: fill !important;
+}
+
+/* Panel - Main */
+#appMenu-proton-update-banner::before {
+  content: url(chrome://browser/skin/whatsnew.svg);
+}
+#appMenu-fxa-status2::before { /* Don't exist img tag */
+  content: url(chrome://browser/skin/fxa/avatar-empty.svg);
+}
+#appMenu-fxa-status2[fxastatus=signedin]::before { /* Don't exist img tag */
+  display: none;
+}
+#appMenu-fxa-status2[fxastatus=signedin] #appMenu-fxa-label2::before {
+  /* url("https://profile.accounts.firefox.com/v1/avatar/a") */
+  content: '';
+  background-image: var(--avatar-image-url) !important;
+}
+
+#appMenu-new-tab-button2,           /* Seperate */
+#appMenu-passwords-button,          /* Seperate */
+#appMenu-extensions-themes-button,
+#appMenu-save-file-button2,         /* Seperate */
+#appMenu-find-button2,
+#appMenu-more-button2,              /* Seperate */
+#appMenu-help-button2,
+#appMenu-quit-button2               /* Seperate */ {
+
+  padding-top: var(--arrowpanel-menuitemblank-padding) !important;
+  padding-bottom: var(--arrowpanel-menuitemblank-padding) !important;
+}
+#appMenu-zoom-controls2 {
+  padding-inline-start: var(--arrowpanel-menuimageblank-padding-horizontal) !important;
+}
+
+#appMenu-new-window-button2 {
+  list-style-image: url(chrome://browser/skin/window.svg);
+}
+#appMenu-new-private-window-button2 {
+  list-style-image: url(chrome://browser/skin/privateBrowsing.svg);
+}
+
+#appMenu-bookmarks-button{
+  list-style-image: url(chrome://browser/skin/bookmark.svg);
+}
+#appMenu-history-button {
+  list-style-image: url(chrome://browser/skin/history.svg);
+}
+#appMenu-downloads-button {
+  list-style-image: url(chrome://browser/skin/downloads/downloads.svg);
+}
+
+#appMenu-print-button2 {
+  list-style-image: url(chrome://global/skin/icons/print.svg);
+}
+
+#appMenu-settings-button {
+  list-style-image: url(chrome://global/skin/icons/settings.svg);
+}
+```
